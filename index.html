@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Question Game 💋</title>
+  <meta name="description" content="500 spicy, deep, and flirty questions for couples. Copy & send on WhatsApp."/>
+  <meta name="theme-color" content="#0a0010"/>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="The Question Game 💋"/>
+  <meta property="og:description" content="500 questions. Flirty. Spicy. Deep. Real."/>
+  <meta property="og:type" content="website"/>
+
+  <!-- React & Babel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #0a0010;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 5%,  rgba(255,51,102,0.07)  0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 90%,  rgba(255,133,225,0.05) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 50% 50%,  rgba(123,47,255,0.04)  0%, transparent 70%);
+    }
+
+    /* Subtle dot grid */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    #root { position: relative; z-index: 1; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #FF336644; border-radius: 2px; }
+
+    /* Global animations */
+    @keyframes cardIn {
+      0%   { transform: rotateY(90deg) scale(0.85); opacity: 0; }
+      100% { transform: rotateY(0deg)  scale(1);    opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes pulseGlow {
+      0%,100% { box-shadow: 0 0 18px rgba(255,51,102,0.35); }
+      50%      { box-shadow: 0 0 38px rgba(255,51,102,0.65), 0 0 70px rgba(255,51,102,0.15); }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .card-flip  { animation: cardIn  0.4s cubic-bezier(.34,1.56,.64,1) forwards; }
+    .slide-up   { animation: slideUp 0.35s ease forwards; }
+    .pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+    .float-anim { animation: float 3.5s ease-in-out infinite; }
+
+    .btn-hover { transition: all 0.2s ease; cursor: pointer; }
+    .btn-hover:hover  { transform: translateY(-2px); filter: brightness(1.12); }
+    .btn-hover:active { transform: translateY(0px);  filter: brightness(0.95); }
+
+    .cat-card {
+      transition: all 0.25s ease; cursor: pointer;
+    }
+    .cat-card:hover {
+      transform: translateY(-4px) scale(1.025);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .tag-chip { transition: all 0.18s; cursor: pointer; }
+    .tag-chip:hover { transform: scale(1.06); }
+
+    input:focus { outline: none; border-color: rgba(255,51,102,0.5) !important; }
+
+    /* Shimmer gradient text */
+    .shimmer-text {
+      background: linear-gradient(
+        90deg,
+        #fff 0%, #FF3366 30%, #FF85E1 50%, #FF3366 70%, #fff 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useRef } = React;
+
+/* ─────────────────────────────────────────
+   DATA
+───────────────────────────────────────── */
+const categories = [
+  {
+    id:"flirty", label:"💋 Flirty", color:"#FF3366",
+    questions:[
+      "What's the first thing you noticed about me?",
+      "If you could kiss me anywhere right now, where would it be?",
+      "What outfit have you seen me in that you loved the most?",
+      "Do you think about me when you're bored?",
+      "What's something you've wanted to say to me but been too shy?",
+      "Rate my smile on a scale of 1 to obsessed.",
+      "If I showed up at your door right now, what would you do?",
+      "What's the most attractive thing I do without realizing it?",
+      "Have you ever looked at my photos when I'm not looking?",
+      "What's your favorite thing about the way I text?",
+      "If we were in a movie, what genre would it be?",
+      "What song reminds you of me?",
+      "Do you get nervous when I text back quickly?",
+      "What's something small I do that makes you smile?",
+      "If I gave you a dare right now, what would you hope it was?",
+      "What would you do if I randomly showed up and said 'take me somewhere'?",
+      "Do you have a nickname for me in your head?",
+      "What's the most flirty thing you've done to get my attention?",
+      "If you could smell my perfume/cologne right now, would it make you miss me?",
+      "Have you ever caught yourself daydreaming about me? What were you imagining?",
+      "What's the longest you've gone without texting me and secretly regretted it?",
+      "If I winked at you in person, what would you do?",
+      "What's something I've said that you still think about?",
+      "Do you get jealous when I mention other people? Be honest.",
+      "What would you do if I accidentally sent you a text meant for someone else?",
+    ]
+  },
+  {
+    id:"spicy", label:"🌶️ Spicy", color:"#FF6B00",
+    questions:[
+      "What's a fantasy you've never told anyone?",
+      "What would you do if I showed up in something unexpected?",
+      "What's the most intimate thing you want us to experience together?",
+      "Have you ever had a dream about me that you woke up from smiling?",
+      "What's something you'd only do if the lights were off?",
+      "If I dared you to send a voice note right now saying what you really feel, would you?",
+      "What's a side of you that you only show behind closed doors?",
+      "Have you ever wanted to kiss me mid-conversation?",
+      "What's your love language when it's just the two of us, no audience?",
+      "If I fell asleep on your shoulder, what would you do?",
+      "What's one thing you'd whisper to me if nobody was listening?",
+      "What's the most daring thing you'd be willing to try with me?",
+      "What do you think our energy would be like on a late night drive?",
+      "If we were stuck in a hotel room for 24 hours, how would we spend the time?",
+      "Have you ever thought about what it'd be like to wake up next to me?",
+      "What's the one text from me that made your heart race?",
+      "What would you want the vibe to be on our first real alone time together?",
+      "Do you think we'd have more fun adventuring outside or staying in?",
+      "What's something you'd only admit at 2am?",
+      "If I put my head on your chest right now, what would you say?",
+      "What's a body language sign you give when you're really into someone?",
+      "If you could freeze one moment between us, which one would it be?",
+      "What's a compliment you've wanted to give me but held back?",
+      "What do you think your hands would do if we were dancing close?",
+      "What's the most intense feeling I've ever given you without trying?",
+    ]
+  },
+  {
+    id:"deep", label:"🔮 Deep", color:"#7B2FFF",
+    questions:[
+      "What's one thing you've never told anyone about yourself?",
+      "When do you feel the most like yourself?",
+      "What's something from your past that still shapes you today?",
+      "What does love mean to you — not the word, the actual feeling?",
+      "If you could go back and change one decision, would you?",
+      "What's the one thing you need from someone to fully trust them?",
+      "What does your inner voice tell you when things get hard?",
+      "Do you think people can truly change, or do they just adapt?",
+      "What's something you're still healing from?",
+      "What do you wish more people understood about you?",
+      "If someone truly knew everything about you, do you think they'd stay?",
+      "What's your biggest fear in relationships — not the surface one, the real one?",
+      "What does 'home' feel like to you as a feeling, not a place?",
+      "What's the most vulnerable you've ever let yourself be with someone?",
+      "Do you believe in soulmates? Why or why not?",
+      "What's something that happened to you that you've never fully processed?",
+      "What's a boundary you hold that most people don't expect from you?",
+      "If you could tell your younger self one thing, what would it be?",
+      "What's the thing you want most in life that you rarely say out loud?",
+      "When was the last time you cried and what was it really about?",
+      "What's a version of yourself you've had to let go of?",
+      "Do you think being loved changes how you see yourself?",
+      "What does emotional safety look like for you in practice?",
+      "Is there someone in your life you've never fully forgiven — including yourself?",
+      "What's the gap between who you are and who you want to be?",
+    ]
+  },
+  {
+    id:"naughty", label:"🔥 Naughty", color:"#E8003D",
+    questions:[
+      "What's the most attractive quality someone can have in bed?",
+      "On a scale of 1-10, how adventurous are you behind closed doors?",
+      "What's something you've never done but want to?",
+      "Do you prefer to lead or be led?",
+      "What's something that instantly turns you on that people wouldn't guess?",
+      "What's your go-to move when you really want someone's attention?",
+      "What's a deal-breaker in intimacy for you?",
+      "What's the most memorable night you've had and what made it that way?",
+      "Would you rather be seduced slowly or surprised?",
+      "What's something you're good at that you'd want to show me?",
+      "What does the ideal morning-after scenario look like for you?",
+      "Do you ever send texts and immediately wonder if they were too much?",
+      "What's a fantasy setting — rooftop, beach, cabin?",
+      "How important is chemistry vs connection to you?",
+      "What's a word or phrase that does something to you?",
+      "Do you prefer to be chased or to chase?",
+      "What's the sexiest non-physical quality someone can have?",
+      "Have you ever been caught staring at someone? What happened?",
+      "What's a compliment you'd want someone to mean with their whole chest?",
+      "Do you think tension is better before or after you give in to it?",
+      "What kind of text at 11pm makes you smile before you even read it?",
+      "What's one thing someone did that you haven't been able to forget?",
+      "What's your definition of a perfect night in, honestly?",
+      "What's something physical about me you've definitely noticed?",
+      "If we played 7 minutes in heaven, what would be on your mind going in?",
+    ]
+  },
+  {
+    id:"truth", label:"🎯 Truth or Dare", color:"#00BFA6",
+    questions:[
+      "Truth: Have you ever faked being busy to avoid someone? (not me though… right?)",
+      "Dare: Send me your most recent selfie unedited, right now.",
+      "Truth: What's something you've lied about to impress someone?",
+      "Dare: Record a 10-second voice note saying something sweet and send it.",
+      "Truth: Have you ever liked someone's old photos on purpose to let them know?",
+      "Dare: Text me a paragraph about what you like about me. No shortcuts.",
+      "Truth: What's the most embarrassing thing you've done for attention?",
+      "Dare: Change your status to something about me for 1 hour.",
+      "Truth: Have you ever ghosted someone and regretted it?",
+      "Dare: Send me a song that describes how you feel about me right now.",
+      "Truth: What's something you've thought about doing with me that you haven't said?",
+      "Dare: Tell me three things you find attractive about me back to back.",
+      "Truth: Who was the last person you thought about before sleep?",
+      "Dare: Call me for 60 seconds and say nothing but compliments.",
+      "Truth: Have you ever looked me up online?",
+      "Dare: Send me a photo of where you are right now.",
+      "Truth: What's the most romantic thing someone's ever done for you?",
+      "Dare: Write me a two-line poem. Doesn't have to be good, just honest.",
+      "Truth: Do you ever re-read our conversations?",
+      "Dare: Tell me your most embarrassing crush story.",
+      "Truth: What's something about me that you think about more than you should?",
+      "Dare: Give me three reasons you think we'd be good together.",
+      "Truth: Have you ever almost confessed your feelings but held back?",
+      "Dare: Describe your ideal date with me in detail.",
+      "Truth: What's your honest first impression of me vs what you think now?",
+    ]
+  },
+  {
+    id:"wouldyou", label:"⚡ Would You Rather", color:"#FFB800",
+    questions:[
+      "Would you rather text me every day or see me once a week?",
+      "Would you rather have a long passionate conversation or a long comfortable silence together?",
+      "Would you rather go on an adventure date or a cozy stay-in date?",
+      "Would you rather always know how I feel or always be surprised?",
+      "Would you rather I be brutally honest or sweetly diplomatic?",
+      "Would you rather we meet at sunset or midnight?",
+      "Would you rather I cook for you or take you somewhere fancy?",
+      "Would you rather dance with me in public or in private?",
+      "Would you rather argue with me passionately or never argue at all?",
+      "Would you rather know everything about my past or start completely fresh?",
+      "Would you rather I initiate always or you initiate always?",
+      "Would you rather have one unforgettable night or a thousand ordinary days?",
+      "Would you rather I be the first to say 'I love you' or you?",
+      "Would you rather fight for us or walk away if things got hard?",
+      "Would you rather I be completely open or keep some mystery?",
+      "Would you rather go slow and build or dive in and figure it out?",
+      "Would you rather I be your best friend first or your lover first?",
+      "Would you rather we travel together or build a home together?",
+      "Would you rather I call you out when you're wrong or let it go?",
+      "Would you rather feel wanted or feel understood?",
+      "Would you rather we grow apart and find our way back or never grow apart?",
+      "Would you rather I need you or choose you?",
+      "Would you rather have passion without stability or stability without passion?",
+      "Would you rather be the person who loves more or loves less?",
+      "Would you rather us keep this between us or let the world see?",
+    ]
+  },
+  {
+    id:"vibes", label:"✨ Vibe Check", color:"#FF85E1",
+    questions:[
+      "What's your texting style — fast and chaotic or slow and intentional?",
+      "Are you a morning person or do you come alive at night?",
+      "What's your love language and do you actually know how to receive it?",
+      "Do you express your feelings better in person or over text?",
+      "What's your relationship with jealousy — honest answer?",
+      "Are you the type to say what you mean or hint around it?",
+      "Do you fall fast or take forever to catch feelings?",
+      "What's your toxic trait in relationships? The real one.",
+      "Are you someone who plans things or goes with the flow?",
+      "Do you believe in love at first sight or love at first conversation?",
+      "What's your attachment style and do you think it's gotten you in trouble?",
+      "Are you more scared of being too much or not enough?",
+      "Do you check on people quietly or loudly?",
+      "What's the thing that makes you pull back when you're actually interested?",
+      "Are you the type to forgive easily or hold on to things?",
+      "Do you think you're easy to love?",
+      "What's something you do that says 'I like you' without saying it?",
+      "Are you more of a protector, a giver, or a comforter?",
+      "Do you talk about your feelings when they happen or after you've processed them alone?",
+      "What do you do when someone is losing your interest but you don't want to hurt them?",
+      "What's something you want but never ask for in relationships?",
+      "Are you someone who fights to stay or knows when to leave?",
+      "What's your 'red flag' that other people don't think is a red flag but you do?",
+      "Do you feel things deeply but act like you don't?",
+      "What's your ideal way to be loved when you're having a bad day?",
+    ]
+  },
+  {
+    id:"fantasy", label:"🌙 Fantasy", color:"#4A90D9",
+    questions:[
+      "If we had one night with no rules and no consequences, where would we go?",
+      "What's a scenario you've imagined us in that you haven't told me?",
+      "If we ran away together for a weekend, where are we and what's the vibe?",
+      "What's a moment you'd want frozen in time if this was our story?",
+      "If we had a movie scene together, what's the setting?",
+      "What's the version of us that lives in your head on good days?",
+      "If you could script our first kiss, how would it happen?",
+      "What's a trip you'd take me on if money wasn't a thing?",
+      "If we could be anonymous in a city for 48 hours, what are we doing?",
+      "What does our version of 'happily ever after' look like to you?",
+      "If I showed up to your door right now with a bag packed, where are we going?",
+      "What's a completely random date you think we'd actually love?",
+      "If we wrote our story, what would the chapter titles be?",
+      "What's a 'simple thing' that would feel like everything with the right person?",
+      "If tonight was our last night for a while, how would you want to spend it?",
+      "What's a thing you'd want us to do that you'd never do with anyone else?",
+      "What does your dream version of Sunday morning with someone look like?",
+      "If we had matching playlists, what vibes would yours have on there for me?",
+      "What's a scenario where you'd be completely yourself with no guard up?",
+      "If we made a bucket list together, what's the first thing on it?",
+      "What would you whisper to me if we were somewhere loud and only I could hear?",
+      "What's the most romantic gesture you've imagined giving someone?",
+      "If you could send me one thing that perfectly captures how you feel, what is it?",
+      "What would the last scene of our movie look like?",
+      "If you could describe us as a vibe or aesthetic, what would it be?",
+    ]
+  },
+  {
+    id:"real", label:"💬 Get Real", color:"#2ECC71",
+    questions:[
+      "What do you want out of this — for real?",
+      "Are you in a place in your life where you could actually give someone your full effort?",
+      "What does consistency look like to you in practice?",
+      "What's something you need from someone that most people can't give you?",
+      "Are you over your last situationship — be honest?",
+      "What's your timeline for love right now?",
+      "Do you tend to leave or be the one who gets left?",
+      "What's the thing you compromise on that you actually shouldn't?",
+      "Are you looking for something real or are you comfortable in the grey area?",
+      "What would make you stop investing in someone you really like?",
+      "Do you actually communicate when something bothers you or do you just get distant?",
+      "What's the version of yourself you show early on vs who you really are?",
+      "Do you fall in love with potential or with who someone actually is right now?",
+      "What's the hardest part of being in a relationship for you?",
+      "Is there something you want that you're afraid to admit you want?",
+      "What's the boundary you've let people cross that you regret?",
+      "Do you believe you deserve the kind of love you want?",
+      "What does 'being ready' for a relationship mean to you?",
+      "Are you the kind of person who stays too long or leaves too soon?",
+      "What's something you've never said out loud about what you want in a relationship?",
+      "How much of your heart do you still have? Real number.",
+      "What do you need someone to understand about you before they can truly love you?",
+      "Is there anything between us you've been thinking about but not saying?",
+      "What would change between us if we both stopped playing it cool?",
+      "Are you afraid of wanting me? Because you can just say that.",
+    ]
+  },
+  {
+    id:"couple", label:"💑 Couples Only", color:"#FF4B91",
+    questions:[
+      "What's a moment with me you haven't told me was special but it was?",
+      "What do I do that makes you feel the most loved?",
+      "What's something you want us to change about how we communicate?",
+      "When did you know I was different from everyone else?",
+      "What's a version of us you're excited to become?",
+      "What's something I do that low-key annoys you but you let it go?",
+      "What's the thing you'd want me to know when we're fighting but can't say then?",
+      "What's the most loved you've felt in our relationship?",
+      "Is there anything you've been holding back to protect me?",
+      "What's your favorite small ritual we have?",
+      "What's a goal you have for us this year?",
+      "What's something you appreciate that I probably don't know you notice?",
+      "What's a way I could love you better that you've never asked for?",
+      "Do you feel like you can be completely yourself with me?",
+      "What would make you feel more secure in us?",
+      "What's a secret between us that you love that it's just ours?",
+      "What's a fear you have about our future that you haven't said?",
+      "What moment do you want to recreate from our relationship?",
+      "What's something that's gotten better about us over time?",
+      "If you could write me a letter I'd read in 10 years, what would it say?",
+      "What do you want our 'us' to mean to the people around us?",
+      "What's a love language you've been wanting to express more?",
+      "What's the thing you do for me that you hope I notice?",
+      "What would a perfect week with just us look like to you?",
+      "What's the most honest thing you've ever said to me?",
+    ]
+  },
+  {
+    id:"personality", label:"🧠 Know Me", color:"#9B59B6",
+    questions:[
+      "What's something most people get wrong about you at first?",
+      "What's a hobby or interest you have that would surprise me?",
+      "What's your most controversial opinion that you'll die on?",
+      "What does a perfect solo day look like for you?",
+      "What's something you're secretly really proud of?",
+      "What's a habit you have that you actually like about yourself?",
+      "What's the thing you're most competitive about?",
+      "What's an irrational fear you have that makes perfect sense to you?",
+      "What's the last thing that made you genuinely laugh out loud?",
+      "What's something you were wrong about that changed how you see the world?",
+      "What's your comfort show, comfort food, and comfort person?",
+      "What's a compliment that means the most to you?",
+      "What's something you'd spend any amount of money on?",
+      "What's a lesson you learned the hard way that you're glad you learned?",
+      "What's a childhood thing you still love as an adult?",
+      "What's the thing that instantly makes a bad day better?",
+      "What do you wish more people asked you about?",
+      "What's something you're working on getting better at in yourself?",
+      "What's the most interesting thing about your life that never comes up in conversation?",
+      "What's a random fact about you that I'd find surprising?",
+      "What's something you're oddly talented at?",
+      "What's the one thing you'd want someone to know about you before falling for you?",
+      "What's a value you hold that you'd never compromise on?",
+      "What's your biggest motivation in life right now?",
+      "What would you be doing if you weren't doing what you do now?",
+    ]
+  },
+  {
+    id:"latenight", label:"🌃 Late Night", color:"#6B7FD7",
+    questions:[
+      "Are you actually okay right now or is that something you say?",
+      "What's something you think about when you can't sleep?",
+      "Who's the last person you wanted to call but didn't?",
+      "What's something you miss that you've never told anyone you miss?",
+      "What would you say if you weren't afraid of how I'd take it?",
+      "What's the version of your life you imagined at 16 vs now?",
+      "What's a feeling you've been sitting with that you haven't named yet?",
+      "What do you think your biggest chapter is going to be about?",
+      "If someone described you to a stranger, how would you want them to describe you?",
+      "What's something you forgave but still think about?",
+      "What's a question you want someone to ask you that no one ever does?",
+      "What would you do if you found out I felt the same way you do?",
+      "What's a version of you that you've buried that you kind of miss?",
+      "What's something you want for yourself that has nothing to do with anyone else?",
+      "What's the most honest thing you could say about us right now?",
+      "What's the last thing that made you feel genuinely seen?",
+      "What would you tell me at 3am that you wouldn't tell me at 3pm?",
+      "What's something beautiful you've experienced lately?",
+      "What's something you believe about love that experience taught you?",
+      "Is there something unsaid between us that lives rent-free in your head?",
+      "What's the thing you want most that scares you the most?",
+      "If tonight was the last time we talked, what would you want me to know?",
+      "What's the kindest thing someone's ever done for you?",
+      "What does loneliness feel like to you — not the definition, the feeling?",
+      "What would 'being truly happy' look like in your everyday life?",
+    ]
+  },
+  {
+    id:"playful", label:"😂 Playful", color:"#FF6B6B",
+    questions:[
+      "What's the most unhinged text you've almost sent me?",
+      "If I was a red flag, which one would I be?",
+      "On a scale of 1 to 'texting first at midnight', how much do you like me?",
+      "What's your most embarrassing way of finding out you liked someone?",
+      "If our relationship was a TV show, what genre and what season are we on?",
+      "What's the most chaotic thing you've done to impress someone?",
+      "What would your friends say if they saw our texts?",
+      "What's your most embarrassing 'I thought I was smooth' moment?",
+      "If you wrote a Yelp review for me as a person, what would it say?",
+      "What's something you've done that you're only slightly ashamed of?",
+      "What's the most unhinged reason you've liked someone's profile?",
+      "If our vibe had a name, what would it be called?",
+      "What's your funniest attempt at flirting that completely bombed?",
+      "What's the worst advice you've ever followed about relationships?",
+      "If we were in a reality dating show, would we make it to the finale?",
+      "What's your wildest 'it's a long story but basically I did something stupid' story?",
+      "What would your ex say is your most chaotic quality?",
+      "If I was a snack, what snack and why be specific?",
+      "What's the most dramatic thing you've done over someone you liked?",
+      "What's something you'd be too proud to admit you googled?",
+      "What's the messiest thing you've done in the name of 'it seemed like a good idea'?",
+      "What's something dumb you believed about relationships until recently?",
+      "What character energy do you bring to the group chat?",
+      "What's your go-to excuse when you want to cancel plans?",
+      "If your feelings for me were a meme, which one?",
+    ]
+  },
+  {
+    id:"future", label:"🚀 Future", color:"#00D2FF",
+    questions:[
+      "Where do you see yourself in 5 years, no filter?",
+      "What's a dream you've given up on that you haven't actually given up on?",
+      "What kind of life do you want to build?",
+      "What does your ideal version of love look like in day-to-day life?",
+      "What's something you want to achieve before you're 30? (or the next milestone)",
+      "What's a place you need to see before your life is over?",
+      "What's a version of yourself you're actively trying to become?",
+      "What's something you want to be known for eventually?",
+      "What does 'making it' look like to you?",
+      "What's a risk you're about to take that excites and terrifies you?",
+      "What kind of partner are you working on being?",
+      "What's something you'd fight for even if no one else believed in it?",
+      "What's your definition of a life well-lived?",
+      "What's a chapter in your life that you're ready to close?",
+      "What's the next thing you're going to do that your future self will thank you for?",
+      "Do you see me in your future? Even a little?",
+      "What's something you're building right now that matters to you deeply?",
+      "What would your life look like if fear wasn't a factor?",
+      "What's a legacy you want to leave — even in someone's memory?",
+      "If everything worked out, what does 'worked out' look like to you?",
+      "What would you do differently if you knew you couldn't fail?",
+      "What's a belief you have about your future that keeps you going?",
+      "What does your ideal relationship in 10 years feel like?",
+      "What's the one thing you hope never changes about you?",
+      "If we're still in each other's lives in 10 years, what do you hope we became to each other?",
+    ]
+  },
+  {
+    id:"bonus", label:"🎲 Wild Card", color:"#FF3CAC",
+    questions:[
+      "Say something you'd normally never say out loud.",
+      "What would you text me if you had to be fully honest right now?",
+      "Ask me one question you actually want the answer to.",
+      "What's something you've wanted to bring up but couldn't find the right time?",
+      "Tell me something true about us.",
+      "What's one thing you want to change about how we talk to each other?",
+      "What's the most you've ever felt for someone in a short time?",
+      "Describe me in 5 words. First ones that come to mind.",
+      "What would you regret not saying if you could never talk to me again?",
+      "Tell me something that would make me see you differently.",
+      "What's one thing you know about me that I don't know you know?",
+      "What's the kindest thing I've done that you haven't mentioned?",
+      "What's something I did that you're still thinking about?",
+      "If you could ask me anything with a guaranteed honest answer, what would it be?",
+      "Say the thing you keep almost saying.",
+      "What's something about us that no one else would understand?",
+      "What's a small thing I do that you find weirdly endearing?",
+      "What do you think we are to each other right now, honestly?",
+      "What's something you want us to never lose?",
+      "Tell me something real.",
+      "What's the bravest thing you could say to me right now?",
+      "What do you want me to know?",
+      "Is there anything you wish was different between us?",
+      "What would happen if we both stopped overthinking?",
+      "Say it. Whatever you've been holding back. Go.",
+    ]
+  },
+];
+
+const allQuestions = categories.flatMap(cat =>
+  cat.questions.map((q,i) => ({
+    id: `${cat.id}-${i}`, text: q,
+    category: cat.id, color: cat.color, label: cat.label,
+  }))
+);
+
+/* ─────────────────────────────────────────
+   SHARED STYLES
+───────────────────────────────────────── */
+const S = {
+  wrap: {
+    maxWidth: 560,
+    margin: "0 auto",
+    padding: "0 16px 80px",
+  },
+};
+
+/* ─────────────────────────────────────────
+   APP
+───────────────────────────────────────── */
+function App() {
+  const [view, setView]               = useState("home");
+  const [randomQ, setRandomQ]         = useState(null);
+  const [usedIds, setUsedIds]         = useState(new Set());
+  const [cardFlipped, setCardFlipped] = useState(false);
+  const [browseCategory, setBrowseCategory] = useState(null);
+  const [browseIndex, setBrowseIndex] = useState(0);
+  const [searchTerm, setSearchTerm]   = useState("");
+  const [filterCat, setFilterCat]     = useState("all");
+  const [copied, setCopied]           = useState(false);
+  const [lastCatId, setLastCatId]     = useState(null);
+
+  function getRandomQuestion(catId) {
+    const pool = catId ? allQuestions.filter(q => q.category === catId) : allQuestions;
+    const remaining = pool.filter(q => !usedIds.has(q.id));
+    const source = remaining.length > 0 ? remaining : pool;
+    const pick = source[Math.floor(Math.random() * source.length)];
+    setUsedIds(prev => new Set([...prev, pick.id]));
+    setRandomQ(pick);
+    setLastCatId(catId);
+    setCardFlipped(false);
+    requestAnimationFrame(() => setCardFlipped(true));
+  }
+
+  function copyQuestion(text) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1600);
+      });
+    } else {
+      // Fallback for older browsers
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    }
+  }
+
+  const filteredQuestions = allQuestions.filter(q => {
+    const matchCat = filterCat === "all" || q.category === filterCat;
+    const matchSearch = q.text.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchCat && matchSearch;
+  });
+
+  /* ── NAV ── */
+  const navTabs = [
+    { id:"home",   label:"🏠 Home" },
+    { id:"random", label:"🎲 Random" },
+    { id:"browse", label:"🔍 Browse" },
+  ];
+
+  return (
+    <div>
+      {/* ── HEADER ── */}
+      <div style={{
+        background: "linear-gradient(180deg,rgba(26,0,48,0.95) 0%,transparent 100%)",
+        padding: "28px 20px 0",
+        textAlign: "center",
+        position: "relative",
+      }}>
+        {/* Hero glow blob */}
+        <div style={{
+          position:"absolute",top:0,left:"50%",transform:"translateX(-50%)",
+          width:340,height:220,pointerEvents:"none",
+          background:"radial-gradient(ellipse,rgba(255,51,102,0.14) 0%,transparent 70%)",
+        }}/>
+
+        <div style={{
+          fontSize:11,letterSpacing:"3.5px",color:"rgba(255,51,102,0.85)",
+          textTransform:"uppercase",marginBottom:10,
+          fontFamily:"'DM Sans',sans-serif",
+        }}>
+          500 Questions · Couples Edition
+        </div>
+
+        <h1 className="shimmer-text" style={{
+          fontFamily:"'Playfair Display',serif",
+          fontSize:"clamp(32px,9vw,58px)",
+          fontWeight:900,
+          margin:"0 0 6px",
+          lineHeight:1.08,
+          letterSpacing:"-0.5px",
+        }}>
+          The Question Game
+        </h1>
+
+        <p style={{
+          color:"rgba(255,255,255,0.4)",fontSize:14,
+          margin:"8px 0 22px",
+          fontFamily:"'DM Sans',sans-serif",
+        }}>
+          Flirty · Spicy · Deep · Real
+        </p>
+
+        {/* NAV */}
+        <div style={{ display:"flex",gap:8,justifyContent:"center",flexWrap:"wrap",paddingBottom:18 }}>
+          {navTabs.map(tab => (
+            <button key={tab.id} className="btn-hover"
+              onClick={() => setView(tab.id)}
+              style={{
+                background: view === tab.id
+                  ? "linear-gradient(135deg,#FF3366,#FF85E1)"
+                  : "rgba(255,255,255,0.07)",
+                border: view === tab.id ? "none" : "1px solid rgba(255,255,255,0.1)",
+                color:"#fff",
+                padding:"8px 20px",
+                borderRadius:50,
+                cursor:"pointer",
+                fontSize:13,
+                fontFamily:"'DM Sans',sans-serif",
+                fontWeight:500,
+                letterSpacing:"0.3px",
+              }}>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ── VIEWS ── */}
+      <div style={S.wrap}>
+
+        {/* ══ HOME ══ */}
+        {view === "home" && (
+          <div className="slide-up">
+            <p style={{
+              color:"rgba(255,255,255,0.55)",fontSize:14,lineHeight:1.75,
+              textAlign:"center",margin:"22px 0 28px",
+              fontFamily:"'DM Sans',sans-serif",
+            }}>
+              500 questions across 15 categories.<br/>Pick a vibe or let fate decide.
+            </p>
+
+            {/* Quick action tiles */}
+            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:28 }}>
+              <button className="btn-hover pulse-glow"
+                onClick={() => { setView("random"); getRandomQuestion(null); }}
+                style={{
+                  background:"linear-gradient(135deg,#FF3366,#b8003a)",
+                  border:"none",color:"#fff",borderRadius:18,
+                  padding:"22px 16px",cursor:"pointer",textAlign:"center",
+                }}>
+                <div style={{ fontSize:30,marginBottom:6 }}>🎲</div>
+                <div style={{ fontFamily:"'Playfair Display',serif",fontSize:17,fontWeight:700 }}>Random</div>
+                <div style={{ fontSize:11,color:"rgba(255,255,255,0.6)",marginTop:3,fontFamily:"'DM Sans',sans-serif" }}>Any category</div>
+              </button>
+
+              <button className="btn-hover"
+                onClick={() => setView("browse")}
+                style={{
+                  background:"rgba(255,255,255,0.06)",
+                  border:"1px solid rgba(255,255,255,0.11)",
+                  color:"#fff",borderRadius:18,
+                  padding:"22px 16px",cursor:"pointer",textAlign:"center",
+                }}>
+                <div style={{ fontSize:30,marginBottom:6 }}>🔍</div>
+                <div style={{ fontFamily:"'Playfair Display',serif",fontSize:17,fontWeight:700 }}>Browse All</div>
+                <div style={{ fontSize:11,color:"rgba(255,255,255,0.45)",marginTop:3,fontFamily:"'DM Sans',sans-serif" }}>Search &amp; filter</div>
+              </button>
+            </div>
+
+            {/* Category grid */}
+            <div style={{
+              fontSize:11,letterSpacing:"2.5px",textTransform:"uppercase",
+              color:"rgba(255,255,255,0.3)",marginBottom:14,
+              fontFamily:"'DM Sans',sans-serif",
+            }}>
+              Browse by category
+            </div>
+
+            <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:28 }}>
+              {categories.map(cat => (
+                <div key={cat.id} className="cat-card"
+                  onClick={() => {
+                    setBrowseCategory(cat.id);
+                    setBrowseIndex(0);
+                    setView("category");
+                  }}
+                  style={{
+                    background:`linear-gradient(135deg,${cat.color}22,${cat.color}0a)`,
+                    border:`1px solid ${cat.color}33`,
+                    borderRadius:14,
+                    padding:"13px 14px",
+                    display:"flex",alignItems:"center",gap:10,
+                  }}>
+                  <div style={{ fontSize:22 }}>{cat.label.split(" ")[0]}</div>
+                  <div>
+                    <div style={{
+                      fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:500,
+                      color:cat.color,lineHeight:1.2,
+                    }}>
+                      {cat.label.split(" ").slice(1).join(" ")}
+                    </div>
+                    <div style={{ fontSize:11,color:"rgba(255,255,255,0.3)",fontFamily:"'DM Sans',sans-serif",marginTop:2 }}>
+                      {cat.questions.length} questions
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* How to play */}
+            <div style={{
+              background:"rgba(255,51,102,0.07)",
+              border:"1px solid rgba(255,51,102,0.2)",
+              borderRadius:14,padding:"15px 18px",
+              textAlign:"center",
+            }}>
+              <div style={{ fontSize:13,color:"rgba(255,100,140,0.9)",fontFamily:"'DM Sans',sans-serif",lineHeight:1.65 }}>
+                💋 Copy a question, send it on WhatsApp, see what happens.<br/>
+                No rules — just honesty.
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ══ RANDOM ══ */}
+        {view === "random" && (
+          <div className="slide-up">
+            {/* Back */}
+            <div style={{ margin:"18px 0 16px" }}>
+              <button className="btn-hover" onClick={() => setView("home")} style={{
+                background:"none",border:"none",color:"rgba(255,255,255,0.35)",
+                cursor:"pointer",fontSize:13,fontFamily:"'DM Sans',sans-serif",
+              }}>← Back</button>
+            </div>
+
+            {/* Category filter chips */}
+            <div style={{
+              display:"flex",gap:8,flexWrap:"wrap",
+              marginBottom:20,paddingBottom:16,
+              borderBottom:"1px solid rgba(255,255,255,0.06)",
+            }}>
+              <div className="tag-chip"
+                onClick={() => getRandomQuestion(null)}
+                style={{
+                  background:"rgba(255,255,255,0.08)",border:"1px solid rgba(255,255,255,0.14)",
+                  borderRadius:50,padding:"6px 14px",fontSize:12,
+                  fontFamily:"'DM Sans',sans-serif",color:"rgba(255,255,255,0.8)",
+                }}>
+                🎲 All
+              </div>
+              {categories.map(cat => (
+                <div key={cat.id} className="tag-chip"
+                  onClick={() => getRandomQuestion(cat.id)}
+                  style={{
+                    background:`${cat.color}1e`,border:`1px solid ${cat.color}40`,
+                    borderRadius:50,padding:"6px 14px",fontSize:12,
+                    fontFamily:"'DM Sans',sans-serif",color:cat.color,
+                  }}>
+                  {cat.label}
+                </div>
+              ))}
+            </div>
+
+            {/* Card */}
+            {randomQ ? (
+              <div className={cardFlipped ? "card-flip" : ""} style={{
+                background:`linear-gradient(145deg,${randomQ.color}1a,${randomQ.color}08)`,
+                border:`1px solid ${randomQ.color}44`,
+                borderRadius:24,
+                padding:"36px 28px",
+                textAlign:"center",
+                marginBottom:16,
+                position:"relative",
+                overflow:"hidden",
+              }}>
+                {/* Ambient glow corner */}
+                <div style={{
+                  position:"absolute",top:-50,right:-50,
+                  width:140,height:140,
+                  background:`radial-gradient(${randomQ.color}25,transparent)`,
+                  borderRadius:"50%",
+                  pointerEvents:"none",
+                }}/>
+                <div style={{
+                  position:"absolute",bottom:-40,left:-40,
+                  width:100,height:100,
+                  background:`radial-gradient(${randomQ.color}15,transparent)`,
+                  borderRadius:"50%",
+                  pointerEvents:"none",
+                }}/>
+
+                {/* Category tag */}
+                <div style={{
+                  display:"inline-block",
+                  fontSize:11,letterSpacing:"2.5px",textTransform:"uppercase",
+                  color:randomQ.color,marginBottom:22,
+                  fontFamily:"'DM Sans',sans-serif",
+                  background:`${randomQ.color}18`,
+                  border:`1px solid ${randomQ.color}35`,
+                  borderRadius:50,padding:"4px 14px",
+                }}>
+                  {randomQ.label}
+                </div>
+
+                <p style={{
+                  fontFamily:"'Playfair Display',serif",
+                  fontSize:"clamp(18px,5vw,24px)",
+                  fontStyle:"italic",
+                  lineHeight:1.55,
+                  color:"#fff",
+                  margin:"0 0 28px",
+                  fontWeight:400,
+                }}>
+                  "{randomQ.text}"
+                </p>
+
+                <button className="btn-hover"
+                  onClick={() => copyQuestion(randomQ.text)}
+                  style={{
+                    background: copied ? "#2ECC71" : randomQ.color,
+                    border:"none",color:"#fff",borderRadius:50,
+                    padding:"11px 26px",cursor:"pointer",
+                    fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:500,
+                    transition:"background 0.3s",
+                  }}>
+                  {copied ? "✓ Copied!" : "📋 Copy to WhatsApp"}
+                </button>
+              </div>
+            ) : (
+              <div style={{ textAlign:"center",padding:"60px 0" }}>
+                <div className="float-anim" style={{ fontSize:52,marginBottom:16 }}>🎲</div>
+                <p style={{ color:"rgba(255,255,255,0.35)",fontFamily:"'DM Sans',sans-serif",fontSize:14 }}>
+                  Tap a category or "All" to pull a question
+                </p>
+              </div>
+            )}
+
+            {/* Next button */}
+            <button className="btn-hover pulse-glow"
+              onClick={() => getRandomQuestion(lastCatId)}
+              style={{
+                width:"100%",
+                background:"linear-gradient(135deg,#FF3366,#FF85E1)",
+                border:"none",color:"#fff",borderRadius:16,
+                padding:17,cursor:"pointer",
+                fontSize:16,fontFamily:"'Playfair Display',serif",fontWeight:700,
+                letterSpacing:"0.3px",
+              }}>
+              Next Question →
+            </button>
+
+            <p style={{
+              textAlign:"center",color:"rgba(255,255,255,0.2)",
+              fontSize:11,marginTop:12,fontFamily:"'DM Sans',sans-serif",
+            }}>
+              {usedIds.size} / {allQuestions.length} asked
+            </p>
+          </div>
+        )}
+
+        {/* ══ CATEGORY VIEW ══ */}
+        {view === "category" && browseCategory && (() => {
+          const cat = categories.find(c => c.id === browseCategory);
+          const qs  = allQuestions.filter(q => q.category === browseCategory);
+          const current = qs[browseIndex];
+
+          return (
+            <div className="slide-up">
+              {/* Header row */}
+              <div style={{
+                display:"flex",alignItems:"center",gap:12,
+                margin:"18px 0 22px",
+              }}>
+                <button className="btn-hover" onClick={() => setView("home")} style={{
+                  background:"none",border:"none",
+                  color:"rgba(255,255,255,0.35)",cursor:"pointer",
+                  fontSize:13,fontFamily:"'DM Sans',sans-serif",
+                }}>← Back</button>
+                <div style={{
+                  fontFamily:"'DM Sans',sans-serif",fontSize:13,
+                  color:cat.color,marginLeft:"auto",
+                }}>
+                  {cat.label} &mdash; {browseIndex+1}/{qs.length}
+                </div>
+              </div>
+
+              {/* Question card */}
+              <div style={{
+                background:`linear-gradient(145deg,${cat.color}1a,${cat.color}08)`,
+                border:`1px solid ${cat.color}44`,
+                borderRadius:24,
+                padding:"36px 28px",
+                textAlign:"center",
+                marginBottom:18,
+                position:"relative",overflow:"hidden",
+              }}>
+                <div style={{
+                  position:"absolute",top:-40,right:-40,width:120,height:120,
+                  background:`radial-gradient(${cat.color}20,transparent)`,
+                  borderRadius:"50%",pointerEvents:"none",
+                }}/>
+                <p style={{
+                  fontFamily:"'Playfair Display',serif",
+                  fontSize:"clamp(18px,5vw,23px)",
+                  fontStyle:"italic",lineHeight:1.55,
+                  color:"#fff",margin:"0 0 26px",
+                }}>
+                  "{current.text}"
+                </p>
+                <button className="btn-hover"
+                  onClick={() => copyQuestion(current.text)}
+                  style={{
+                    background: copied ? "#2ECC71" : cat.color,
+                    border:"none",color:"#fff",borderRadius:50,
+                    padding:"10px 24px",cursor:"pointer",
+                    fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:500,
+                    transition:"background 0.3s",
+                  }}>
+                  {copied ? "✓ Copied!" : "📋 Copy"}
+                </button>
+              </div>
+
+              {/* Prev / Next */}
+              <div style={{ display:"grid",gridTemplateColumns:"1fr 1fr",gap:10 }}>
+                <button className="btn-hover"
+                  onClick={() => setBrowseIndex(i => Math.max(0,i-1))}
+                  disabled={browseIndex === 0}
+                  style={{
+                    background:"rgba(255,255,255,0.06)",
+                    border:"1px solid rgba(255,255,255,0.1)",
+                    color: browseIndex===0 ? "rgba(255,255,255,0.2)" : "#fff",
+                    borderRadius:14,padding:14,
+                    cursor: browseIndex===0 ? "default":"pointer",
+                    fontFamily:"'DM Sans',sans-serif",fontSize:14,
+                  }}>
+                  ← Prev
+                </button>
+                <button className="btn-hover"
+                  onClick={() => setBrowseIndex(i => Math.min(qs.length-1,i+1))}
+                  disabled={browseIndex === qs.length-1}
+                  style={{
+                    background: browseIndex===qs.length-1
+                      ? "rgba(255,255,255,0.06)"
+                      : `linear-gradient(135deg,${cat.color},${cat.color}bb)`,
+                    border:"none",
+                    color: browseIndex===qs.length-1 ? "rgba(255,255,255,0.2)":"#fff",
+                    borderRadius:14,padding:14,
+                    cursor: browseIndex===qs.length-1 ? "default":"pointer",
+                    fontFamily:"'DM Sans',sans-serif",fontSize:14,fontWeight:500,
+                  }}>
+                  Next →
+                </button>
+              </div>
+
+              {/* Progress bar */}
+              <div style={{
+                marginTop:16,height:3,
+                background:"rgba(255,255,255,0.07)",borderRadius:2,
+              }}>
+                <div style={{
+                  height:"100%",borderRadius:2,
+                  background:`linear-gradient(90deg,${cat.color},${cat.color}80)`,
+                  width:`${((browseIndex+1)/qs.length)*100}%`,
+                  transition:"width 0.3s ease",
+                }}/>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* ══ BROWSE ALL ══ */}
+        {view === "browse" && (
+          <div className="slide-up">
+            <div style={{
+              display:"flex",alignItems:"center",gap:12,
+              margin:"18px 0 14px",
+            }}>
+              <button className="btn-hover" onClick={() => setView("home")} style={{
+                background:"none",border:"none",
+                color:"rgba(255,255,255,0.35)",cursor:"pointer",
+                fontSize:13,fontFamily:"'DM Sans',sans-serif",
+              }}>← Back</button>
+              <span style={{
+                color:"rgba(255,255,255,0.28)",
+                fontFamily:"'DM Sans',sans-serif",fontSize:13,
+              }}>
+                {filteredQuestions.length} questions
+              </span>
+            </div>
+
+            {/* Search input */}
+            <input
+              type="text"
+              placeholder="🔍  Search questions..."
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+              style={{
+                width:"100%",
+                background:"rgba(255,255,255,0.07)",
+                border:"1px solid rgba(255,255,255,0.12)",
+                borderRadius:12,
+                padding:"12px 16px",
+                color:"#fff",fontSize:14,
+                fontFamily:"'DM Sans',sans-serif",
+                outline:"none",
+                marginBottom:12,
+                transition:"border-color 0.2s",
+              }}
+            />
+
+            {/* Filter chips */}
+            <div style={{ display:"flex",gap:7,flexWrap:"wrap",marginBottom:16 }}>
+              <div className="tag-chip"
+                onClick={() => setFilterCat("all")}
+                style={{
+                  background: filterCat==="all" ? "#FF3366" : "rgba(255,255,255,0.07)",
+                  border: filterCat==="all" ? "none" : "1px solid rgba(255,255,255,0.1)",
+                  borderRadius:50,padding:"5px 13px",
+                  fontSize:12,fontFamily:"'DM Sans',sans-serif",color:"#fff",
+                }}>
+                All
+              </div>
+              {categories.map(cat => (
+                <div key={cat.id} className="tag-chip"
+                  onClick={() => setFilterCat(cat.id)}
+                  style={{
+                    background: filterCat===cat.id ? cat.color : `${cat.color}1e`,
+                    border:`1px solid ${cat.color}40`,
+                    borderRadius:50,padding:"5px 13px",
+                    fontSize:12,fontFamily:"'DM Sans',sans-serif",
+                    color: filterCat===cat.id ? "#fff" : cat.color,
+                  }}>
+                  {cat.label.split(" ")[0]} {cat.label.split(" ").slice(1).join(" ")}
+                </div>
+              ))}
+            </div>
+
+            {/* Question list */}
+            <div style={{ display:"flex",flexDirection:"column",gap:9 }}>
+              {filteredQuestions.map(q => {
+                const cat = categories.find(c => c.id === q.category);
+                return (
+                  <div key={q.id} style={{
+                    background:`${q.color}0e`,
+                    border:`1px solid ${q.color}26`,
+                    borderRadius:13,padding:"13px 15px",
+                    display:"flex",alignItems:"flex-start",gap:11,
+                  }}>
+                    {/* Emoji badge */}
+                    <div style={{
+                      minWidth:28,height:28,borderRadius:8,
+                      background:`${q.color}2e`,
+                      display:"flex",alignItems:"center",justifyContent:"center",
+                      fontSize:14,flexShrink:0,marginTop:1,
+                    }}>
+                      {cat.label.split(" ")[0]}
+                    </div>
+
+                    <div style={{ flex:1,minWidth:0 }}>
+                      <div style={{
+                        fontSize:10,color:q.color,marginBottom:4,
+                        fontFamily:"'DM Sans',sans-serif",
+                        letterSpacing:"1px",textTransform:"uppercase",
+                      }}>
+                        {cat.label.split(" ").slice(1).join(" ")}
+                      </div>
+                      <p style={{
+                        margin:0,fontFamily:"'DM Sans',sans-serif",
+                        fontSize:14,color:"rgba(255,255,255,0.85)",lineHeight:1.5,
+                      }}>
+                        {q.text}
+                      </p>
+                    </div>
+
+                    <button className="btn-hover"
+                      onClick={() => copyQuestion(q.text)}
+                      style={{
+                        background:"none",border:"none",
+                        color:q.color,cursor:"pointer",
+                        fontSize:16,padding:"3px",
+                        flexShrink:0,
+                      }}>
+                      📋
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+      </div>{/* /wrap */}
+
+      {/* ── FOOTER ── */}
+      <div style={{
+        textAlign:"center",padding:20,
+        color:"rgba(255,255,255,0.15)",fontSize:11,
+        fontFamily:"'DM Sans',sans-serif",
+        borderTop:"1px solid rgba(255,255,255,0.05)",
+      }}>
+        500 questions · Made for late nights and honest texts 💋
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────
+   MOUNT
+───────────────────────────────────────── */
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
